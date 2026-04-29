@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penawaran Spesial Free Fire</title>
+    <style>
+        /* Gaya CSS */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #001f3f, #0074D9);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 2px solid #39CCCC;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            max-width: 400px;
+            position: relative;
+        }
+
+        .sticker {
+            font-size: 80px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #btn-ya {
+            background-color: #2ECC40;
+            color: white;
+            box-shadow: 0 4px 15px rgba(46, 204, 64, 0.4);
+        }
+
+        #btn-ya:hover {
+            transform: scale(1.1);
+            background-color: #3D9970;
+        }
+
+        #btn-tidak {
+            background-color: #FF4136;
+            color: white;
+            position: absolute;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px rgba(255, 65, 54, 0.4);
+        }
+
+        /* Modal Pesan Positif */
+        #modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #fff;
+            color: #001f3f;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            z-index: 100;
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+        }
+
+        #modal h2 { color: #0074D9; }
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 99;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="sticker">🎮</div>
+        <h1>Mau Akun Free Fire Sultan & Diamonds Gratis Hari Ini?</h1>
+        
+        <div class="btn-group">
+            <button id="btn-ya" onclick="tampilkanPesan()">MAU!</button>
+            <button id="btn-tidak" onmouseover="pindahTombol()" onclick="pindahTombol()">GAK</button>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+    <div id="modal">
+        <div style="font-size: 50px;">🔥</div>
+        <h2>Booyah!</h2>
+        <p>Keputusan yang cerdas! Persiapkan dirimu untuk menjadi pro player legendaris di Bermuda.</p>
+        <button onclick="tutupModal()" style="background: #0074D9; color: white;">Siap, Gas!</button>
+    </div>
+
+    <script>
+        // Logika JavaScript
+        const btnTidak = document.getElementById('btn-tidak');
+        const modal = document.getElementById('modal');
+        const overlay = document.getElementById('overlay');
+
+        function pindahTombol() {
+            // Menghitung posisi acak di dalam layar
+            const x = Math.random() * (window.innerWidth - btnTidak.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btnTidak.offsetHeight);
+            
+            btnTidak.style.left = x + 'px';
+            btnTidak.style.top = y + 'px';
+        }
+
+        function tampilkanPesan() {
+            modal.style.display = 'block';
+            overlay.style.display = 'block';
+        }
+
+        function tutupModal() {
+            modal.style.display = 'none';
+            overlay.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
